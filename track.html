@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Package - Transatlantic</title>
+</head>
+<body>
+
+<header>
+    <h1>Track Your Package</h1>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="track.html">Track Package</a> |
+        <a href="about.html">About</a> |
+        <a href="contact.html">Contact</a>
+    </nav>
+</header><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Title</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body><div style="
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 80px;
+    color: rgba(0, 0, 255, 0.1);
+    font-family: Arial, sans-serif;
+    pointer-events: none;
+    z-index: 0;
+">
+    Transatlantic
+</div>
+    <!-- Your page content here -->
+</body><body style="background-color: #f0f8ff;">
+</html>
+
+<hr>
+
+<section>
+    <input type="text" id="trackingCode" placeholder="Enter Tracking Code">
+    <button onclick="trackPackage()">Track</button>
+
+    <p id="result"></p>
+</section>
+
+<script>
+function trackPackage() {
+    var code = document.getElementById("trackingCode").value.trim().toUpperCase();
+    var result = document.getElementById("result");
+
+    var today = new Date();
+    var dateString = today.toDateString();
+
+    if (code === "REW23328") {
+        result.innerHTML = `
+            <h3>Shipment Update</h3>
+            <p><strong>Date:</strong> ${dateString}</p>
+            <p>
+                Dear <strong>Ronald Evans Whisenant Jr</strong>,<br><br>
+                Your shipment is currently <strong>In Transit</strong> and is being monitored by our logistics team.
+            </p>
+            <p><strong>Delivery Address:</strong><br>
+                844 Ashton 2900, 2800 St<br>
+                Rock Hill, SC 29730, USA
+            </p>
+            <p><strong>Estimated Delivery Time:</strong> 8–12 Hours</p>
+            <h4>Delivery Progress</h4>
+            <ul style="list-style: none; padding: 0; line-height: 2;">
+                <li>✅ Order Confirmed</li>
+                <li>✅ Package Picked Up</li>
+                <li><strong>🔄 In Transit</strong></li>
+            </ul>
+            <p>Thank you for choosing <strong>Transatlantic Delivery Services</strong>.</p>
+        `;
+    } else {
+        result.textContent = "Tracking number not found. Please check and try again.";
+    }
+}
+</script>
